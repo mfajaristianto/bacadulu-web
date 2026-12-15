@@ -383,6 +383,29 @@
 
         @endif
 
+
+        <div class="team-org-action">
+
+            <a
+                href="{{ route('tentang.struktur-organisasi') }}"
+                class="team-org-cta"
+            >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="5" rx="1.2"/>
+                    <rect x="2.5" y="16" width="6" height="5" rx="1.2"/>
+                    <rect x="15.5" y="16" width="6" height="5" rx="1.2"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4M5.5 16v-4h13v4"/>
+                </svg>
+
+                <span>Lihat Struktur Organisasi</span>
+
+                <svg class="team-org-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+            </a>
+
+        </div>
+
     </div>
 
 </section>
@@ -1688,6 +1711,68 @@
 
     }
 
+
+
+    /* ============================================================
+       CTA STRUKTUR ORGANISASI
+    ============================================================ */
+
+    .team-org-action {
+        position: relative;
+        z-index: 50;
+        display: flex;
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    .team-org-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 999px;
+        background: #ef5843;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        transition: background-color .25s ease;
+    }
+
+    .team-org-cta:hover {
+        background: #df4f39;
+        color: #fff;
+    }
+
+    .team-org-cta:active {
+        background: #c6432f;
+    }
+
+    .team-org-cta svg {
+        flex: 0 0 auto;
+        width: 18px;
+        height: 18px;
+    }
+
+    .team-org-cta .team-org-cta-arrow {
+        width: 16px;
+        height: 16px;
+        transition: transform .25s ease;
+    }
+
+    .team-org-cta:hover .team-org-cta-arrow {
+        transform: translateX(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .team-org-cta,
+        .team-org-cta .team-org-cta-arrow {
+            transition: none;
+        }
+    }
 
 
     /* ============================================================

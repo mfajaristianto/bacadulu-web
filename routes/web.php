@@ -471,6 +471,9 @@ Route::get('/tentang/dewan-redaksi', function () {
     return view('landing-page.pages.dewan-redaksi');
 })->name('tentang.dewan-redaksi');
 
+Route::view('/tentang/struktur-organisasi', 'landing-page.pages.struktur-organisasi')
+    ->name('tentang.struktur-organisasi');
+
 Route::get('/tentang/visi-misi', function () {
     return view('landing-page.pages.visi-misi');
 })->name('tentang.visi-misi');
