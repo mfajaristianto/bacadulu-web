@@ -124,6 +124,11 @@
         </div>
     </div>
 
+    <p class="org-vhint" data-viewer-hint aria-hidden="true">
+        <span class="org-vhint-fine">Scroll untuk zoom · seret untuk geser · klik 2× untuk perbesar</span>
+        <span class="org-vhint-touch">Cubit untuk zoom · seret untuk geser · ketuk 2×</span>
+    </p>
+
     <button type="button" class="org-vbtn org-vclose" data-viewer-close aria-label="Tutup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -160,7 +165,7 @@
         color:var(--org-ink);
     }
 
-    .org-container{position:relative;z-index:1;width:100%;max-width:1320px;margin:0 auto;padding:0 24px}
+    .org-container{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
 
     .org-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--org-muted);font-size:13px;font-weight:700;text-decoration:none;transition:color .2s ease}
     .org-back svg{width:17px;height:17px;transition:transform .2s ease}
@@ -170,7 +175,7 @@
     .org-title{margin:14px 0 36px;text-align:center;font-size:clamp(31px,3.2vw,47px);line-height:1.1;font-weight:900;letter-spacing:-.05em;color:var(--org-ink)}
 
     /* ---------- GAMBAR ---------- */
-    .org-figure{position:relative;margin:0;border:1px solid var(--org-border);border-radius:16px;overflow:hidden;background:#fff}
+    .org-figure{position:relative;width:min(100%,calc((100vh - 150px) * 1.4242));width:min(100%,calc((100svh - 150px) * 1.4242));min-width:min(100%,680px);margin:0 auto;border:1px solid var(--org-border);border-radius:16px;overflow:hidden;background:#fff}
     .org-trigger{position:relative;display:block;width:100%;margin:0;padding:0;border:0;border-radius:inherit;background:none;cursor:zoom-in;line-height:0;-webkit-tap-highlight-color:transparent}
     .org-trigger img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
     .org-trigger:focus-visible{outline-offset:-3px}
@@ -202,6 +207,10 @@
     .org-vtools .org-vbtn:active{background:var(--org-accent)}
     .org-vtools .org-vbtn:disabled{background:transparent}
 
+    .org-vhint{position:absolute;top:max(22px,env(safe-area-inset-top));left:50%;max-width:calc(100% - 140px);margin:0;padding:8px 16px;border-radius:999px;background:rgba(23,23,23,.88);color:#fff;font-size:12px;font-weight:600;line-height:1.4;text-align:center;opacity:0;transform:translateX(-50%);transition:opacity .4s ease;pointer-events:none}
+    .org-vhint.is-visible{opacity:1}
+    .org-vhint-touch{display:none}
+    @media (hover:none),(pointer:coarse){.org-vhint-fine{display:none}.org-vhint-touch{display:inline}}
     .org-vclose{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
     .org-vtools{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(23,23,23,.88);transform:translateX(-50%)}
     .org-vlevel{min-width:52px;text-align:center;color:#fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -272,10 +281,11 @@
         .org-page{padding:20px 0 56px}
         .org-container{padding:0 16px}
         .org-title{margin-bottom:24px}
-        .org-figure{border-radius:12px}
+        .org-figure{width:100%;min-width:0;border-radius:12px}
         .org-expand{top:8px;right:8px;width:32px;height:32px}
         .org-expand svg{width:14px;height:14px}
         .org-viewer-stage{padding:8px 8px 84px}
+        .org-vhint{font-size:11px;padding:7px 12px}
     }
 
     /* ---------- ANIMASI ---------- */
@@ -293,6 +303,7 @@
         .org-viewer-frame,
         .org-viewer-frame img,
         .org-vbtn,
+        .org-vhint,
         .org-expand,
         .org-back,
         .org-back svg{transition:none!important}
@@ -340,8 +351,12 @@
     const btnClose = viewer.querySelector('[data-viewer-close]');
 
     const MIN = 1;
-    const MAX = 6;
-    const STEP = 1.5;
+    let MAX = 4;            // dihitung ulang dari ukuran tampil vs ukuran asli gambar
+    const STEP = 1.3;
+    const DOUBLE = 2;
+    const hint = viewer.querySelector('[data-viewer-hint]');
+    let hintTimer = null;
+    let lastWheel = 0;
 
     const state = { s: 1, x: 0, y: 0 };
     const pointers = new Map();
@@ -361,6 +376,11 @@
             x: Math.max(0, (sw - stage.clientWidth) / 2),
             y: Math.max(0, (sh - stage.clientHeight) / 2)
         };
+    }
+
+    // Zoom maksimum ≈ 1,5× ukuran asli gambar (cukup tajam), minimal 3×, maksimal 8×.
+    function updateMax() {
+        MAX = clamp((img.naturalWidth || 2048) / (img.offsetWidth || 1) * 1.5, 3, 8);
     }
 
     function render(animate) {
@@ -419,7 +439,12 @@
         if (scrollbar > 0) { document.body.style.paddingRight = scrollbar + 'px'; }
         if (window.bdLenis) { window.bdLenis.stop(); }
 
+        updateMax();
         reset(false);
+
+        hint.classList.add('is-visible');
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(function () { hint.classList.remove('is-visible'); }, 3500);
 
         requestAnimationFrame(function () {
             requestAnimationFrame(function () {
@@ -436,6 +461,7 @@
         pointers.clear();
         gesture = null;
         stage.classList.remove('is-dragging');
+        hint.classList.remove('is-visible');
         viewer.classList.remove('is-open');
 
         const finish = function () {
@@ -469,8 +495,18 @@
 
         const p = rel(e.clientX, e.clientY);
         const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        const now = performance.now();
+        const dt = Math.min(now - lastWheel, 100);
 
-        zoomAt(state.s * Math.exp(-dy * 0.0015), p.x, p.y, false);
+        lastWheel = now;
+
+        // Kecepatan zoom dibatasi: satu notch mouse ≈ +12%, kibasan touchpad tidak melonjak.
+        // Cubit touchpad (ctrl+wheel) memakai sensitivitas sendiri.
+        const speed = e.ctrlKey ? 0.01 : 0.0009;
+        const cap = e.ctrlKey ? 0.08 : Math.min(Math.max(dt, 16) * 0.0009, 0.05);
+        const change = clamp(-dy * speed, -cap, cap);
+
+        zoomAt(state.s * Math.exp(change), p.x, p.y, false);
     }, { passive: false });
 
     /* ----- drag & pinch (Pointer Events) ----- */
@@ -564,7 +600,7 @@
             const pt = rel(e.clientX, e.clientY);
 
             lastTap = null;
-            zoomAt(state.s > 1.05 ? 1 : 2.5, pt.x, pt.y, true);
+            zoomAt(state.s > 1.05 ? 1 : DOUBLE, pt.x, pt.y, true);
             return;
         }
 
@@ -630,7 +666,7 @@
     });
 
     window.addEventListener('resize', function () {
-        if (isOpen) { render(false); }
+        if (isOpen) { updateMax(); render(false); }
     });
 })();
 </script>
