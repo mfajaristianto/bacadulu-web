@@ -99,6 +99,20 @@ return [
              Yananto memiliki sertifikasi kompetensi profesional yang luas, termasuk Certified Management Accountant (CMA), Certified Accounting Practitioner (CAP), Certified Asset Management Professional (CAMP), serta Certified International Business Analyst (CIBA). Fokus riset utama dan kompetensinya meliputi bidang Sistem Informasi Akuntansi, Akuntansi Keuangan, Akuntansi Manajemen, serta metodologi penulisan ilmiah berbasis riset.
               Melalui dedikasinya di bidang publikasi, ia aktif mendampingi para akademisi meningkatkan kualitas tulisan ilmiah, mengelola jurnal, serta memastikan setiap karya akademik terlindungi secara hukum melalui lisensi HAKI yang kredibel..',
         ],
+        [
+            'slug' => 'adhy-purnama',
+            'nama' => 'Adhy Purnama, S.E., M.M.',
+            'jabatan' => [
+                'Ketua Tim Kerja Riset dan Pengabdian Masyarakat LLDIKTI Wilayah III',
+                'Chief Editor Jurnal DEDIKASI',
+            ],
+            'pendidikan' => [],
+            'img' => 'img/adhy-purnama.jpg',
+            'scholar' => null,
+            'bio' => 'Adhy Purnama, S.E., M.M. adalah seorang birokrat pendidikan tinggi, pengelola jurnal ilmiah, dan praktisi manajemen yang memiliki dedikasi tinggi dalam pengembangan ekosistem riset, inovasi, serta pengabdian kepada masyarakat. Saat ini, beliau mengemban amanah strategis sebagai Ketua Tim Kerja Riset dan Pengabdian Masyarakat di Lembaga Layanan Pendidikan Tinggi (LLDIKTI) Wilayah III DKI Jakarta, di mana beliau berperan aktif mendorong peningkatan mutu penelitian, hilirisasi inovasi, serta tata kelola publikasi ilmiah di lingkungan perguruan tinggi.
+            Di ranah publikasi dan literasi akademik, beliau dipercaya menjabat sebagai Chief Editor pada DEDIKASI: Jurnal Pengabdian Kepada Masyarakat yang diterbitkan oleh LLDIKTI Wilayah III. Beliau juga aktif berkolaborasi dalam berbagai program pendampingan akselerasi akreditasi jurnal menuju SINTA serta pelatihan penulisan karya ilmiah bagi para dosen dan peneliti.
+            Dari sisi latar belakang keilmuan dan riset, Adhy Purnama menempuh pendidikan tinggi di bidang Manajemen dengan rekam jejak akademik yang terafiliasi dengan Universitas Mercu Buana. Sebagai peneliti, beliau telah menerbitkan berbagai karya ilmiah yang berfokus pada bidang manajemen, pengambilan keputusan (decision sciences), literasi keuangan masyarakat, serta pemberdayaan berbasis pengabdian masyarakat yang terindeks di Google Scholar dan SINTA.',
+        ],
     ],
 
 ];
